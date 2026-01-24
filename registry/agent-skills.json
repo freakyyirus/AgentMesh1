@@ -1,0 +1,81 @@
+{
+  "agents": [
+    {
+      "id": "planner",
+      "name": "Planner Agent",
+      "type": "planner",
+      "skills": [
+        "task_decomposition",
+        "routing",
+        "negotiation",
+        "priority_assessment"
+      ],
+      "endpoints": {
+        "health": "/api/agents/planner/health",
+        "status": "/api/agents/planner/status",
+        "process": "/api/agents/planner/process"
+      }
+    },
+    {
+      "id": "research",
+      "name": "Research Agent",
+      "type": "research",
+      "skills": [
+        "context_extraction",
+        "validation",
+        "counter_proposal",
+        "reference_verification"
+      ],
+      "endpoints": {
+        "health": "/api/agents/research/health",
+        "status": "/api/agents/research/status",
+        "process": "/api/agents/research/process"
+      }
+    },
+    {
+      "id": "execution",
+      "name": "Execution Agent",
+      "type": "execution",
+      "skills": [
+        "document_generation",
+        "revision",
+        "fallback",
+        "formatting"
+      ],
+      "endpoints": {
+        "health": "/api/agents/execution/health",
+        "status": "/api/agents/execution/status",
+        "process": "/api/agents/execution/process"
+      }
+    },
+    {
+      "id": "validator",
+      "name": "Validator Agent",
+      "type": "validator",
+      "skills": [
+        "review",
+        "risk_analysis",
+        "gap_identification",
+        "approval"
+      ],
+      "endpoints": {
+        "health": "/api/agents/validator/health",
+        "status": "/api/agents/validator/status",
+        "process": "/api/agents/validator/process"
+      }
+    }
+  ],
+  "message_types": [
+    "plan",
+    "research",
+    "execute",
+    "validate",
+    "consensus",
+    "negotiate"
+  ],
+  "decisions": [
+    "accept",
+    "reject",
+    "counter"
+  ]
+}

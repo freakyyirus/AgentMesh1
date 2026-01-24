@@ -1,0 +1,42 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "AgentMesh X Configuration",
+  "type": "object",
+  "required": ["database", "auth", "agents"],
+  "properties": {
+    "database": {
+      "type": "object",
+      "properties": {
+        "url": { "type": "string" },
+        "pool_size": { "type": "integer", "default": 10 }
+      }
+    },
+    "auth": {
+      "type": "object",
+      "properties": {
+        "provider": { "type": "string", "enum": ["google"] },
+        "jwt_secret": { "type": "string" },
+        "session_duration": { "type": "integer", "default": 86400 }
+      }
+    },
+    "agents": {
+      "type": "object",
+      "properties": {
+        "planner": { "$ref": "#/definitions/agent" },
+        "research": { "$ref": "#/definitions/agent" },
+        "execution": { "$ref": "#/definitions/agent" },
+        "validator": { "$ref": "#/definitions/agent" }
+      }
+    }
+  },
+  "definitions": {
+    "agent": {
+      "type": "object",
+      "properties": {
+        "enabled": { "type": "boolean", "default": true },
+        "timeout_ms": { "type": "integer", "default": 30000 },
+        "max_retries": { "type": "integer", "default": 3 }
+      }
+    }
+  }
+}
